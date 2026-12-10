@@ -1,5 +1,7 @@
 # ポケモンしりとりバトル
 
+**▶ あそぶ: https://takecchi.github.io/pokemon-siritori/**
+
 コンピュータとポケモンしりとりで対決できる静的サイトです。
 
 - TypeScript + React Router v7（SPA モード）
