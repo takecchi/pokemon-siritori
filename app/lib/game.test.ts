@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Dictionary, GENERATIONS, loadWords } from "./dictionary";
-import { DEFAULT_SETTINGS, cpuMove, playerSay, startGame, surrender, type GameSettings, type GameState } from "./game";
+import { DEFAULT_SETTINGS, cpuMove, playerSay, startGame, surrender, timeUp, type GameSettings, type GameState } from "./game";
 import { tailChar, headChar } from "./kana";
 
 const rule = { ignoreDakuten: false };
@@ -158,5 +158,17 @@ describe("messages", () => {
     expect(r.ok && r.state.missed).toEqual([]);
     const g2: GameState = { ...startGame(st), nextChar: "ク" };
     expect(surrender(g2, dict).missed?.map((w) => w.name)).toEqual(["クチート"]);
+  });
+
+  it("時間切れはプレイヤーの負け", () => {
+    const st = settings({ timeLimit: 10 });
+    const dict = new Dictionary(st, small);
+    const g: GameState = { ...startGame(st), nextChar: "ク" };
+    const r = timeUp(g, dict);
+    expect(r.winner).toBe("cpu");
+    expect(r.messages.at(-3)?.text).toBe("じかんぎれ！");
+    expect(r.missed?.map((w) => w.name)).toEqual(["クチート"]);
+    // CPU の手番では何もしない
+    expect(timeUp({ ...g, turn: "cpu" }, dict)).toEqual({ ...g, turn: "cpu" });
   });
 });

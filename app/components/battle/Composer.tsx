@@ -7,6 +7,7 @@ export function Composer({
   nextChar,
   disabled,
   notice,
+  timer,
   onSay,
   onHint,
   onGiveUp,
@@ -14,6 +15,8 @@ export function Composer({
   nextChar: string | null;
   disabled: boolean;
   notice: string | null;
+  /** 制限時間バー (制限時間ありのときだけ) */
+  timer?: React.ReactNode;
   /** 受理されたら true を返す */
   onSay: (text: string) => boolean;
   onHint: () => void;
@@ -34,6 +37,7 @@ export function Composer({
         if (!disabled && onSay(text)) setText("");
       }}
     >
+      {timer}
       {notice && <p className="text-sm text-destructive">{notice}</p>}
       <div className="flex gap-2">
         <Input

@@ -8,6 +8,8 @@ export type CpuLevel = "weak" | "strong";
 export interface GameSettings extends DictionaryOptions, KanaRule {
   /** この回数しりとりが続いたら CPU の負け (null = インフィニティ) */
   turnLimit: number | null;
+  /** プレイヤーの 1 ターンの制限時間 (秒、null = なし) */
+  timeLimit: number | null;
   first: FirstTurn;
   cpuLevel: CpuLevel;
   playerName: string;
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   generations: [],
   ignoreDakuten: false,
   turnLimit: 20,
+  timeLimit: null,
   first: "random",
   cpuLevel: "weak",
   playerName: "あなた",
@@ -140,6 +143,12 @@ function finish(state: GameState, winner: Player, reason: string | null): GameSt
 export function surrender(state: GameState, dict: Dictionary): GameState {
   if (state.winner) return state;
   return withMissed(finish(state, "cpu", `${nameOf(state.settings, "player")}は こうさんした！`), state, dict);
+}
+
+/** プレイヤーの制限時間切れ */
+export function timeUp(state: GameState, dict: Dictionary): GameState {
+  if (state.winner || state.turn !== "player") return state;
+  return withMissed(finish(state, "cpu", "じかんぎれ！"), state, dict);
 }
 
 /** そのターンに出せる候補 (既出を除く) */

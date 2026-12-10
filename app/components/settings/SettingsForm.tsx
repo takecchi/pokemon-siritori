@@ -21,6 +21,13 @@ const LIMITS: Choice<string>[] = [
   { value: "inf", label: "∞ インフィニティ", note: "どちらかが詰むまで" },
 ];
 
+const TIME_LIMITS: Choice<string>[] = [
+  { value: "none", label: "なし" },
+  { value: "30", label: "30びょう" },
+  { value: "20", label: "20びょう" },
+  { value: "10", label: "10びょう", note: "かなり きびしい" },
+];
+
 const FIRSTS: Choice<FirstTurn>[] = [
   { value: "random", label: "ランダム" },
   { value: "player", label: "じぶん" },
@@ -105,6 +112,16 @@ export function SettingsForm({
           value={settings.turnLimit === null ? "inf" : String(settings.turnLimit)}
           onChange={(v) => set("turnLimit", v === "inf" ? null : Number(v))}
         />
+      </SettingsSection>
+
+      <SettingsSection title="せいげん じかん">
+        <ChoiceGroup
+          label="制限時間"
+          options={TIME_LIMITS}
+          value={settings.timeLimit === null ? "none" : String(settings.timeLimit)}
+          onChange={(v) => set("timeLimit", v === "none" ? null : Number(v))}
+        />
+        <p className="text-xs text-muted-foreground">じぶんの ばんで じかんぎれに なったら まけ</p>
       </SettingsSection>
 
       <SettingsSection

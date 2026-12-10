@@ -35,6 +35,7 @@ export function summarize(s: GameSettings): string[] {
     MODE_LABEL[s.mode],
     s.includeMega ? "メガあり" : "メガなし",
     s.turnLimit === null ? "∞ インフィニティ" : `${s.turnLimit}回で勝ち`,
+    ...(s.timeLimit !== null ? [`${s.timeLimit}びょう せいげん`] : []),
     gens,
     s.cpuLevel === "strong" ? "あいて：つよい" : "あいて：ふつう",
     ...(s.ignoreDakuten ? ["ゆるルール"] : []),
