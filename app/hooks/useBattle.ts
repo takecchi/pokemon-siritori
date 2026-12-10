@@ -38,7 +38,7 @@ export function useBattle(settings: GameSettings) {
     notice,
     say,
     showHint: () => setNotice(hint(game, dict)),
-    giveUp: () => setGame(surrender),
+    giveUp: () => setGame((g) => surrender(g, dict)),
     restart: () => {
       setNotice(null);
       setGame(startGame(settings));

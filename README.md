@@ -81,6 +81,16 @@ npm run typecheck
 npm run build      # build/client に静的ファイルを出力
 ```
 
+## OGP 画像
+
+`public/ogp.png`（1200×630）は `scripts/ogp/ogp.html` から headless Chrome で生成しています。デザインを変えたら再生成:
+
+```sh
+sh scripts/ogp/render.sh
+```
+
+OGP の URL はビルド時の `VITE_SITE_URL`（workflow で自動設定）から作ります。
+
 ## GitHub Pages で公開
 
 1. GitHub にリポジトリを作成して push（`main` ブランチ）

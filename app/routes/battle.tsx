@@ -18,7 +18,7 @@ export default function Battle({ loaderData: settings }: Route.ComponentProps) {
       <BattleHeader game={game} />
       <MessageList game={game} cpuThinking={cpuThinking} />
       {game.winner ? (
-        <ResultPanel winner={game.winner} onRematch={restart} />
+        <ResultPanel game={game} onRematch={restart} />
       ) : (
         <Composer
           nextChar={game.nextChar}

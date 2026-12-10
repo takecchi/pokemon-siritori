@@ -47,6 +47,8 @@ export interface GameState {
   turn: Player;
   /** 決着 (null = 対戦中) */
   winner: Player | null;
+  /** プレイヤーが負けたとき、本当は言えた候補 */
+  missed?: Word[];
 }
 
 const wordKey = (w: Word) => `${w.kind}:${w.name}`;
@@ -112,13 +114,13 @@ export function playerSay(state: GameState, dict: Dictionary, input: string): Pl
   if (state.used.includes(wordKey(word))) {
     return {
       ok: true,
-      state: finish(said, "cpu", `「${word.name}」は もう でている！`),
+      state: withMissed(finish(said, "cpu", `「${word.name}」は もう でている！`), state, dict),
     };
   }
   if (endsWithN(word.reading)) {
     return {
       ok: true,
-      state: finish(accept(said, "player", word), "cpu", `「ン」で おわってしまった！`),
+      state: withMissed(finish(accept(said, "player", word), "cpu", `「ン」で おわってしまった！`), state, dict),
     };
   }
   return { ok: true, state: accept(said, "player", word) };
@@ -135,9 +137,9 @@ function finish(state: GameState, winner: Player, reason: string | null): GameSt
   return { ...state, winner, messages: [...state.messages, ...lines.map((t) => msg("system", t))] };
 }
 
-export function surrender(state: GameState): GameState {
+export function surrender(state: GameState, dict: Dictionary): GameState {
   if (state.winner) return state;
-  return finish(state, "cpu", `${nameOf(state.settings, "player")}は こうさんした！`);
+  return withMissed(finish(state, "cpu", `${nameOf(state.settings, "player")}は こうさんした！`), state, dict);
 }
 
 /** そのターンに出せる候補 (既出を除く) */
@@ -148,6 +150,16 @@ export function candidates(state: GameState, dict: Dictionary): Word[] {
       !used.has(wordKey(w)) &&
       (state.nextChar === null || headChar(w.reading, state.settings) === state.nextChar),
   );
+}
+
+/** 「ン」で終わらず、まだ出ていない候補 */
+export function safeCandidates(state: GameState, dict: Dictionary): Word[] {
+  return candidates(state, dict).filter((w) => !endsWithN(w.reading));
+}
+
+/** before (負ける直前の状態) で言えた候補を after に記録する */
+function withMissed(after: GameState, before: GameState, dict: Dictionary): GameState {
+  return { ...after, missed: safeCandidates(before, dict) };
 }
 
 /** 強い CPU: 相手が続けにくい (候補が少ない) 文字で終わる単語を選ぶ */
@@ -216,7 +228,7 @@ export function cpuMove(state: GameState, dict: Dictionary, rand: () => number =
 
 /** ヒント: 候補の数と、ひとつ目の頭 2 文字 */
 export function hint(state: GameState, dict: Dictionary): string {
-  const list = candidates(state, dict).filter((w) => !endsWithN(w.reading));
+  const list = safeCandidates(state, dict);
   if (list.length === 0) return "もう「ン」で終わらない候補はありません…";
   const w = list[Math.floor(Math.random() * list.length)];
   return `候補はあと ${list.length} 個。たとえば「${w.reading.slice(0, 2)}…」`;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Dictionary, GENERATIONS, loadWords } from "./dictionary";
-import { DEFAULT_SETTINGS, cpuMove, playerSay, startGame, type GameSettings, type GameState } from "./game";
+import { DEFAULT_SETTINGS, cpuMove, playerSay, startGame, surrender, type GameSettings, type GameState } from "./game";
 import { tailChar, headChar } from "./kana";
 
 const rule = { ignoreDakuten: false };
@@ -147,5 +147,16 @@ describe("messages", () => {
       "サトシの きおくには いえる ポケモンが いない！",
       "サトシは めのまえが まっくらに なった！",
     ]);
+  });
+
+  it("負けたときに言えた候補を記録する", () => {
+    const st = settings();
+    const dict = new Dictionary(st, small);
+    const g: GameState = { ...startGame(st), nextChar: "ア" };
+    // アで始まるのはアンノーンだけ → 候補なし
+    const r = playerSay(g, dict, "アンノーン");
+    expect(r.ok && r.state.missed).toEqual([]);
+    const g2: GameState = { ...startGame(st), nextChar: "ク" };
+    expect(surrender(g2, dict).missed?.map((w) => w.name)).toEqual(["クチート"]);
   });
 });

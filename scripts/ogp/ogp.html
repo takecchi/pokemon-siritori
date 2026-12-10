@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- OGP 画像 (1200x630) のテンプレート。scripts/ogp/render.sh で public/ogp.png を生成 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@700&display=block" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    color: #262a36;
+    background:
+      radial-gradient(circle at 1.5px 1.5px, rgba(38,42,54,.12) 1.5px, transparent 0) 0 0 / 24px 24px,
+      #f7efe0;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    align-items: center;
+    padding: 0 64px;
+    gap: 32px;
+    position: relative;
+  }
+  body::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px;
+    background: #e04b3a; border-top: 5px solid #262a36;
+  }
+  h1 { font-family: "DotGothic16", sans-serif; font-weight: 400; font-size: 104px; line-height: 1.05; letter-spacing: .02em; }
+  h1 .red { color: #e04b3a; }
+  .lead { margin-top: 24px; font-size: 30px; line-height: 1.4; white-space: nowrap; }
+  .tags { margin-top: 20px; display: flex; gap: 10px; }
+  .tags span { border: 3px solid #262a36; border-radius: 999px; padding: 4px 16px; background: #ffd23f; font-size: 22px; }
+  .chat { display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .row.me { flex-direction: row-reverse; }
+  .avatar { width: 128px; height: 128px; border-radius: 50%; border: 4px solid #262a36; background: radial-gradient(circle at 50% 40%, #fff 30%, #e3ede7 100%); display: grid; place-items: center; flex: none; }
+  .avatar img { width: 92%; height: 92%; object-fit: contain; }
+  .bubble { border: 4px solid #262a36; border-radius: 28px; padding: 12px 26px; font-size: 40px; background: #fff; }
+  .row:not(.me) .bubble { border-bottom-left-radius: 8px; }
+  .me .bubble { background: #2f6fd6; color: #fff; border-bottom-right-radius: 8px; }
+</style>
+</head>
+<body>
+  <div>
+    <h1>ポケモン<br /><span class="red">しりとり</span><br />バトル</h1>
+    <p class="lead">コンピュータと<br />ポケモンしりとりで しょうぶ！</p>
+    <div class="tags"><span>わざ こみ</span><span>メガシンカ</span><span>世代しばり</span></div>
+  </div>
+  <div class="chat">
+    <div class="row"><div class="avatar"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" /></div><div class="bubble">ピカチュウ</div></div>
+    <div class="row me"><div class="avatar"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/194.png" /></div><div class="bubble">ウパー</div></div>
+    <div class="row"><div class="avatar"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/417.png" /></div><div class="bubble">パチリス</div></div>
+  </div>
+</body>
+</html>
