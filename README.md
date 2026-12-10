@@ -1,6 +1,33 @@
 # ポケモンしりとりバトル
 
-コンピュータとポケモンしりとりで対決できる静的サイトです（TypeScript + React Router v7 / SPA モード）。
+コンピュータとポケモンしりとりで対決できる静的サイトです。
+
+- TypeScript + React Router v7（SPA モード）
+- Tailwind CSS v4 + shadcn/ui
+
+## ページ
+
+| パス | 内容 |
+| --- | --- |
+| `/` | トップ。名前を入れて「はじめる」 |
+| `/settings` | ルール設定（localStorage に保存） |
+| `/battle` | 対戦（チャット画面） |
+
+## ディレクトリ
+
+```
+app/
+  routes/            ページ (home / settings / battle)
+  components/
+    ui/              shadcn/ui のコンポーネント
+    battle/          対戦画面 (BattleHeader, MessageList, MessageBubble, Composer, ResultPanel …)
+    settings/        設定フォーム (SettingsForm, ChoiceGroup, SettingsSection)
+  hooks/useBattle.ts 対戦の状態管理 (CPU の手番など)
+  lib/game.ts        しりとりのルール・CPU ロジック (UI 非依存、テストあり)
+  lib/kana.ts        かなの正規化・末尾文字の判定
+  lib/dictionary.ts  CSV から辞書を作る
+  data/*.csv         ポケモン・技・どうぐ
+```
 
 ## ルール
 

@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Link, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -28,9 +28,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-4 pb-6">
+      <Outlet />
+      <footer className="mt-auto pt-6 text-center text-xs text-muted-foreground">
+        ポケモンの画像・名前データ:{" "}
+        <a className="underline" href="https://pokeapi.co/">
+          PokéAPI
+        </a>
+        （非公式ファンメイド） ・ <Link to="/" className="underline">トップ</Link>
+      </footer>
+    </div>
+  );
 }
 
 export function HydrateFallback() {
-  return <p className="loading">よみこみちゅう…</p>;
+  return <p className="mt-[40vh] text-center font-dot">よみこみちゅう…</p>;
 }
